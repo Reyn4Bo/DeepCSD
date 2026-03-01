@@ -1,0 +1,42 @@
+data:
+  dataset: blsa
+  data_dir: /path/to/blsa
+  b_value: 700
+  sh_order: 8
+  n_coeffs: 45
+  patch_size: 3
+  train_subjects: 18
+  val_subjects: 2
+  test_subjects: 4
+
+training:
+  batch_size: 256
+  epochs: 100
+  lr: 0.0005
+  weight_decay: 0.0001
+  scheduler_step: 30
+  scheduler_gamma: 0.5
+  alpha: 1.0
+  beta: 1.0
+  use_scan_rescan: true
+  use_augmentation: true
+  augmentation:
+    min_directions: 45
+    dropout_prob: 0.3
+  num_workers: 4
+  finetune: false
+  finetune_layers: [dense1, dense2]
+  pretrained_checkpoint: null
+
+model:
+  type: patchwise
+  n_filters: 45
+  n_dense: [200, 45]
+
+evaluation:
+  wm_mask: true
+  metrics: [acc, mse]
+
+output:
+  checkpoint_dir: checkpoints/blsa
+  log_dir: logs/blsa
